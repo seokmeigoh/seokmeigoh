@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bumi Armada — AI Transformation Strategy | Microsoft</title>
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   BUMI ARMADA BRAND PALETTE
+   Navy Deep : #001F5B   Navy Mid  : #002F87   Navy Light: #1A4BA0
+   Red        : #C8102E  Red Dark  : #A00E26
+   White      : #FFFFFF  Slate     : #F0F4FA
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --font:'Segoe UI',system-ui,-apple-system,sans-serif;
+  --r:14px; --r2:24px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  /* brand */
+  --navy:  #001F5B;
+  --navy2: #002F87;
+  --navy3: #1A4BA0;
+  --red:   #C8102E;
+  --red2:  #A00E26;
+  --gold:  #E8A020;
+}
+/* ── DARK ── */
+[data-theme=dark]{
+  --bg:    #010917;  --bg2:  #030f22;  --bg3:  #071530;
+  --card:  #081a38;  --card2:#0c2248;  --c3:   #0f2a58;
+  --bdr:   rgba(26,75,160,.22);
+  --txt:   #d6e4f7;  --txt2: #7a9dc4;  --txt3: #3d6090;
+  --glow:  rgba(0,47,135,.55);  --rgl: rgba(200,16,46,.18);
+  --mbg:   rgba(1,9,23,.93);
+}
+/* ── LIGHT ── */
+[data-theme=light]{
+  --bg:    #EEF3FB;  --bg2:  #FFFFFF;  --bg3:  #DDE6F5;
+  --card:  #FFFFFF;  --card2:#F4F8FF;  --c3:   #EBF1FB;
+  --bdr:   rgba(0,31,91,.13);
+  --txt:   #001228;  --txt2: #2B4A7A;  --txt3: #6080AA;
+  --glow:  rgba(0,31,91,.09);  --rgl: rgba(200,16,46,.10);
+  --mbg:   rgba(238,243,251,.96);
+}
+
+/* ── RESET ───────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);line-height:1.6;
+     transition:background .35s var(--ease),color .35s var(--ease);}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--navy2);border-radius:3px}
+
+/* ── SCROLL PROGRESS ─────────────────────────────────────────────── */
+#spb{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;
+  background:linear-gradient(90deg,var(--navy3),var(--red),var(--gold));
+  transform-origin:left;transform:scaleX(0);transition:transform .04s linear;}
+
+/* ── NAVBAR ──────────────────────────────────────────────────────── */
+.nav{
+  position:fixed;top:3px;left:0;right:0;z-index:900;
+  height:66px;padding:0 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(1,9,23,.88);border-bottom:1px solid var(--bdr);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  transition:background .35s var(--ease);
+}
+[data-theme=light] .nav{background:rgba(255,255,255,.92);}
+/* logo block */
+.nav-logo{display:flex;align-items:center;gap:13px;}
+.logo-box{
+  width:46px;height:46px;border-radius:9px;
+  background:linear-gradient(145deg,var(--navy),var(--navy2));
+  border:2px solid var(--red);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.logo-b{font-size:7px;font-weight:900;color:var(--gold);letter-spacing:1.5px;}
+.logo-a{font-size:8px;font-weight:900;color:#fff;letter-spacing:.8px;}
+.logo-txt .t1{font-size:.98rem;font-weight:800;color:var(--txt);}
+.logo-txt .t2{font-size:.68rem;color:var(--txt3);}
+/* nav links */
+.nav-links{display:flex;gap:1.8rem;}
+.nav-links a{font-size:.82rem;font-weight:600;color:var(--txt2);
+  transition:color .2s;text-decoration:none;}
+.nav-links a:hover{color:var(--gold);}
+/* nav right */
+.nav-r{display:flex;align-items:center;gap:.9rem;}
+.theme-toggle{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg3);border:1.5px solid var(--bdr);
+  border-radius:50px;padding:7px 15px;
+  font-size:.78rem;font-weight:700;color:var(--txt2);
+  cursor:pointer;transition:all .2s;
+}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── HERO ────────────────────────────────────────────────────────── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:88px 2rem 0;position:relative;overflow:hidden;
+  background:linear-gradient(170deg,#000d20 0%,#001640 45%,#001028 100%);
+}
+[data-theme=light] .hero{background:linear-gradient(170deg,#001230 0%,#002060 50%,#001640 100%);}
+/* radial glows */
+.hbg{position:absolute;inset:0;pointer-events:none;}
+.hbg::before{content:'';position:absolute;
+  width:900px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,47,135,.45) 0%,transparent 70%);
+  left:-150px;top:50%;transform:translateY(-50%);}
+.hbg::after{content:'';position:absolute;
+  width:600px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,16,46,.12) 0%,transparent 65%);
+  right:-50px;top:30%;}
+/* grid overlay */
+.hgrid{
+  position:absolute;inset:0;opacity:.035;
+  background-image:linear-gradient(rgba(200,160,32,.9) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(200,160,32,.9) 1px,transparent 1px);
+  background-size:65px 65px;
+}
+/* particle canvas */
+#pcanvas{position:absolute;inset:0;z-index:1;pointer-events:none;}
+/* hero content */
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1040px;text-align:center;padding-bottom:80px;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(200,16,46,.16);border:1px solid rgba(200,16,46,.35);
+  border-radius:50px;padding:7px 18px;
+  font-size:.76rem;font-weight:700;color:#f4a0a8;
+  margin-bottom:30px;
+}
+.pill-dot{width:8px;height:8px;border-radius:50%;background:var(--red);
+  box-shadow:0 0 10px var(--red);animation:pdot 2s ease-in-out infinite;}
+@keyframes pdot{0%,100%{box-shadow:0 0 6px var(--red)}50%{box-shadow:0 0 20px var(--red),0 0 40px rgba(200,16,46,.4)}}
+.hero h1{
+  font-size:clamp(2.2rem,5.5vw,4rem);font-weight:900;
+  color:#fff;line-height:1.08;margin-bottom:22px;
+  text-shadow:0 2px 40px rgba(0,47,135,.6);
+}
+.tg{background:linear-gradient(135deg,#e8a020,#ffd060,#e8a020);
+   background-size:200% auto;
+   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+   background-clip:text;animation:tshine 4s linear infinite;}
+@keyframes tshine{to{background-position:200% center}}
+.hero-sub{
+  font-size:1.08rem;color:rgba(200,220,250,.82);
+  max-width:740px;margin:0 auto 44px;line-height:1.75;
+}
+/* stat pills */
+.hstats{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+.hs{
+  display:flex;flex-direction:column;align-items:center;
+  padding:18px 24px;min-width:120px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(232,160,32,.22);
+  border-radius:var(--r);backdrop-filter:blur(8px);
+  transition:transform .22s,box-shadow .22s;
+}
+.hs:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(232,160,32,.18);}
+.hs .v{font-size:1.8rem;font-weight:900;
+  background:linear-gradient(135deg,var(--gold),#ffd060);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hs .l{font-size:.72rem;font-weight:700;color:rgba(200,220,250,.65);margin-top:2px;}
+/* wave divider */
+.hero-wave{
+  position:absolute;bottom:0;left:0;right:0;height:90px;
+  background:var(--bg);clip-path:ellipse(75% 100% at 50% 100%);
+}
+[data-theme=light] .hero-wave{background:var(--bg);}
+
+/* ── SURE VALUES STRIP ───────────────────────────────────────────── */
+.sure-strip{background:linear-gradient(90deg,var(--navy),var(--navy2));padding:1.5rem 2rem;}
+.sure-inner{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:0;justify-content:center;}
+.sure-item{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:14px;
+  padding:14px 24px;border-right:1px solid rgba(255,255,255,.12);
+}
+.sure-item:last-child{border-right:none;}
+.sure-icon{
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:2px solid rgba(232,160,32,.4);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  flex-shrink:0;
+}
+.sure-ltr{font-size:1.4rem;font-weight:900;color:var(--gold);margin-right:2px;}
+.sure-title{font-size:.9rem;font-weight:800;color:#fff;}
+.sure-desc{font-size:.72rem;color:rgba(200,220,250,.65);}
+
+/* ── SECTION WRAPPER ─────────────────────────────────────────────── */
+.sec{padding:84px 2rem;}
+.sec-alt{background:var(--bg2);}
+.cont{max-width:1320px;margin:0 auto;}
+.sec-hd{text-align:center;margin-bottom:54px;}
+.sec-tag{display:inline-block;font-size:.7rem;font-weight:900;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;}
+.sec-hd h2{font-size:clamp(1.75rem,3.5vw,2.65rem);font-weight:900;line-height:1.15;}
+[data-theme=light] .sec-hd h2{color:var(--navy);}
+.sec-hd p{color:var(--txt2);max-width:660px;margin:12px auto 0;font-size:.95rem;line-height:1.7;}
+
+/* ── DEPT TABS ───────────────────────────────────────────────────── */
+.dept-tabs{
+  display:flex;flex-wrap:wrap;gap:9px;
+  justify-content:center;margin-bottom:46px;
+}
+.dtab{
+  padding:8px 18px;border-radius:50px;
+  border:1.5px solid var(--bdr);
+  background:var(--bg3);color:var(--txt2);
+  font-size:.79rem;font-weight:700;
+  cursor:pointer;transition:all .22s;
+  display:flex;align-items:center;gap:6px;
+}
+.dtab:hover{border-color:var(--gold);background:var(--gold);color:var(--navy);}
+.dtab.active{border-color:var(--gold);background:var(--gold);color:var(--navy);}
+
+/* ── CARD GRID ───────────────────────────────────────────────────── */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(334px,1fr));gap:20px;}
+
+/* ── USE CASE CARD ───────────────────────────────────────────────── */
+.ucc{
+  background:var(--card);border:1px solid var(--bdr);
+  border-radius:var(--r);padding:26px 24px;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s;
+}
+.ucc::before{/* top accent bar */
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--dc,linear-gradient(90deg,var(--navy2),var(--navy3)));
+}
+.ucc::after{/* hover shimmer */
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 60%,rgba(255,255,255,.025) 100%);
+  pointer-events:none;
+}
+.ucc:hover{transform:translateY(-6px);border-color:var(--gold);
+  box-shadow:0 18px 55px var(--glow);}
+.ucc:hover .ci{transform:scale(1.12) rotate(5deg);}
+/* card parts */
+.cc-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;}
+.ci{width:50px;height:50px;border-radius:12px;font-size:1.45rem;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:transform .22s;}
+.cc-meta .cc-num{font-size:.64rem;font-weight:900;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--txt3);margin-bottom:3px;}
+.cc-meta .cc-t{font-size:.94rem;font-weight:800;line-height:1.3;color:var(--txt);}
+.cc-desc{font-size:.82rem;color:var(--txt2);line-height:1.63;margin-bottom:16px;}
+.cc-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.cc-dept{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 12px;border-radius:50px;
+  font-size:.68rem;font-weight:800;
+  background:var(--dbg,rgba(0,47,135,.12));
+  color:var(--dcl,var(--navy3));
+}
+.cc-sav{font-size:.75rem;font-weight:800;color:#3ddc84;}
+.cc-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--bdr);
+}
+.ms-row{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--txt3);font-weight:600;}
+.cta-lnk{font-size:.75rem;font-weight:800;color:var(--gold);}
+
+/* ── DEPARTMENT COLOUR SCHEMES ───────────────────────────────────── */
+.dc-fpso{--dc:linear-gradient(90deg,var(--navy2),var(--navy3));--dbg:rgba(0,47,135,.1);--dcl:#2563eb;}
+.dc-maint{--dc:linear-gradient(90deg,#7c3aed,#8b5cf6);--dbg:rgba(124,58,237,.1);--dcl:#7c3aed;}
+.dc-hse{--dc:linear-gradient(90deg,var(--red),var(--red2));--dbg:rgba(200,16,46,.1);--dcl:var(--red);}
+.dc-finance{--dc:linear-gradient(90deg,#059669,#10b981);--dbg:rgba(5,150,105,.1);--dcl:#059669;}
+.dc-proc{--dc:linear-gradient(90deg,var(--gold),#fbbf24);--dbg:rgba(232,160,32,.1);--dcl:#b45309;}
+.dc-marine{--dc:linear-gradient(90deg,#0891b2,#06b6d4);--dbg:rgba(8,145,178,.1);--dcl:#0891b2;}
+.dc-hr{--dc:linear-gradient(90deg,#ea580c,#f97316);--dbg:rgba(234,88,12,.1);--dcl:#ea580c;}
+.dc-it{--dc:linear-gradient(90deg,#db2777,#ec4899);--dbg:rgba(219,39,119,.1);--dcl:#db2777;}
+
+/* ── MODAL ───────────────────────────────────────────────────────── */
+.mo-ov{
+  position:fixed;inset:0;z-index:1000;
+  background:var(--mbg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease);
+}
+.mo-ov.open{opacity:1;pointer-events:all;}
+.mo-box{
+  background:var(--card2);border:1px solid rgba(232,160,32,.18);
+  border-radius:var(--r2);width:100%;max-width:760px;
+  max-height:92vh;overflow-y:auto;padding:44px;
+  position:relative;
+  transform:translateY(28px) scale(.96);
+  transition:transform .32s var(--ease);
+}
+.mo-ov.open .mo-box{transform:none;}
+/* scrollbar in modal */
+.mo-box::-webkit-scrollbar{width:4px;}
+.mo-box::-webkit-scrollbar-track{background:transparent;}
+.mo-box::-webkit-scrollbar-thumb{background:var(--navy3);border-radius:2px;}
+/* close */
+.mo-x{position:absolute;top:18px;right:18px;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--bg3);border:1px solid var(--bdr);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--txt2);transition:all .2s;}
+.mo-x:hover{background:var(--red);color:#fff;border-color:var(--red);}
+/* modal internals */
+.mo-badge{font-size:.68rem;font-weight:900;letter-spacing:1.8px;
+  text-transform:uppercase;color:var(--txt3);margin-bottom:6px;}
+.mo-title{font-size:1.52rem;font-weight:900;margin-bottom:12px;color:var(--txt);}
+[data-theme=light] .mo-title{color:var(--navy);}
+.mo-lead{font-size:.92rem;color:var(--txt2);line-height:1.7;margin-bottom:24px;}
+/* savings banner */
+.mo-sav{
+  background:linear-gradient(135deg,rgba(0,47,135,.3),rgba(200,16,46,.08));
+  border:1px solid rgba(61,220,132,.25);
+  border-radius:14px;padding:22px 24px;
+  display:flex;gap:18px;align-items:center;margin-bottom:26px;
+}
+[data-theme=light] .mo-sav{background:linear-gradient(135deg,rgba(0,47,135,.06),rgba(200,16,46,.04));}
+.mo-sav-val{font-size:1.75rem;font-weight:900;color:#3ddc84;}
+.mo-sav-lbl{font-size:.8rem;color:var(--txt2);}
+/* sections */
+.ms4{margin-bottom:20px;}
+.ms4-h{font-size:.7rem;font-weight:900;letter-spacing:1.8px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.ms4-p{font-size:.88rem;color:var(--txt2);line-height:1.72;}
+/* ms stack tags */
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
+.ms-tag{
+  padding:5px 13px;border-radius:50px;
+  font-size:.74rem;font-weight:700;
+  background:rgba(0,120,212,.12);color:#60a5fa;
+  border:1px solid rgba(0,120,212,.2);
+  display:inline-flex;align-items:center;gap:5px;
+}
+/* steps */
+.steps{list-style:none;}
+.steps li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:9px 0;border-bottom:1px solid var(--bdr);
+  font-size:.86rem;color:var(--txt2);
+}
+.steps li:last-child{border-bottom:none;}
+.sn{width:24px;height:24px;border-radius:50%;
+  background:var(--navy2);color:#fff;
+  font-size:.68rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+
+/* ── COMPANY BENCHMARKS ──────────────────────────────────────────── */
+.co-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:22px;}
+.co{background:var(--card);border:1px solid var(--bdr);
+  border-radius:var(--r);padding:28px;
+  transition:transform .2s,box-shadow .2s;}
+.co:hover{transform:translateY(-5px);box-shadow:0 16px 50px var(--glow);}
+.co-hdr{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.co-ico{width:54px;height:54px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;color:#fff;}
+.co-name{font-size:1.05rem;font-weight:900;color:var(--txt);}
+[data-theme=light] .co-name{color:var(--navy);}
+.co-loc{font-size:.73rem;color:var(--txt3);}
+.co-body{font-size:.85rem;color:var(--txt2);line-height:1.65;margin-bottom:16px;}
+.co-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.co-tag{padding:4px 11px;border-radius:7px;
+  font-size:.71rem;font-weight:800;
+  background:rgba(61,220,132,.1);color:#3ddc84;
+  border:1px solid rgba(61,220,132,.2);}
+
+/* ── SAVINGS SECTION ─────────────────────────────────────────────── */
+.sav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px;margin-bottom:44px;}
+.sav-c{background:var(--card);border:1px solid var(--bdr);
+  border-radius:var(--r);padding:26px;text-align:center;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;}
+.sav-c:hover{transform:translateY(-5px);box-shadow:0 14px 44px var(--glow);}
+.sav-c::after{content:'';position:absolute;
+  bottom:-20px;right:-20px;width:80px;height:80px;
+  border-radius:50%;background:var(--sg,rgba(0,31,91,.12));}
+.sav-ico{font-size:2.3rem;margin-bottom:10px;}
+.sav-rng{font-size:1.7rem;font-weight:900;
+  background:linear-gradient(135deg,#3ddc84,#22d3ee);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sav-dept{font-size:.88rem;font-weight:800;margin-top:4px;color:var(--txt);}
+.sav-note{font-size:.74rem;color:var(--txt3);margin-top:5px;line-height:1.5;}
+/* total banner */
+.total-banner{
+  border-radius:22px;padding:52px 40px;text-align:center;
+  background:linear-gradient(155deg,#000d22 0%,#001640 40%,#1a0209 100%);
+  border:1px solid rgba(200,16,46,.3);position:relative;overflow:hidden;
+}
+.total-banner::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(200,16,46,.1),transparent 70%);}
+.total-banner::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 40% 40% at 20% 20%,rgba(0,47,135,.25),transparent 60%);}
+.tb-inner{position:relative;z-index:1;}
+.tb-label{font-size:.8rem;color:rgba(200,220,250,.6);font-weight:700;letter-spacing:1px;margin-bottom:6px;}
+.tb-val{font-size:3.8rem;font-weight:900;color:#3ddc84;line-height:1.1;margin-bottom:12px;}
+.tb-note{font-size:.82rem;color:rgba(200,220,250,.45);max-width:640px;margin:0 auto;line-height:1.6;}
+
+/* ── ROADMAP ─────────────────────────────────────────────────────── */
+.rm-wrap{display:flex;gap:0;overflow-x:auto;padding-bottom:10px;}
+.rm-wrap::-webkit-scrollbar{height:4px;}
+.rm-phase{
+  flex:1;min-width:215px;
+  padding:26px 22px;background:var(--card);
+  border:1px solid var(--bdr);
+  transition:transform .2s,box-shadow .2s;position:relative;
+}
+.rm-phase:first-child{border-radius:16px 0 0 16px;}
+.rm-phase:last-child{border-radius:0 16px 16px 0;}
+.rm-phase:not(:last-child){border-right:none;}
+.rm-phase:hover{transform:translateY(-5px);z-index:2;
+  box-shadow:0 14px 45px var(--glow);
+  border-color:var(--gold);border-radius:16px;}
+.rm-num{font-size:2.6rem;font-weight:900;opacity:.12;color:var(--gold);margin-bottom:6px;}
+.rm-title{font-size:.95rem;font-weight:900;margin-bottom:4px;color:var(--txt);}
+[data-theme=light] .rm-title{color:var(--navy);}
+.rm-time{font-size:.7rem;font-weight:800;color:var(--gold);margin-bottom:12px;}
+.rm-list{list-style:none;}
+.rm-list li{font-size:.79rem;color:var(--txt2);padding:5px 0;
+  border-bottom:1px solid var(--bdr);display:flex;gap:7px;align-items:flex-start;}
+.rm-list li:last-child{border-bottom:none;}
+.rm-list li::before{content:'▸';color:var(--red);font-size:.55rem;margin-top:4px;flex-shrink:0;}
+
+/* ── FOOTER ──────────────────────────────────────────────────────── */
+footer{background:var(--bg2);border-top:1px solid var(--bdr);padding:56px 2rem 32px;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;
+  max-width:1320px;margin:0 auto 44px;}
+.ft-brand h3{font-size:1.02rem;font-weight:900;margin-bottom:10px;color:var(--txt);}
+[data-theme=light] .ft-brand h3{color:var(--navy);}
+.ft-brand p{font-size:.82rem;color:var(--txt3);line-height:1.72;}
+.ft-col h4{font-size:.68rem;font-weight:900;letter-spacing:2px;
+  text-transform:uppercase;color:var(--txt3);margin-bottom:14px;}
+.ft-col ul{list-style:none;}
+.ft-col ul li{font-size:.82rem;color:var(--txt2);padding:3.5px 0;}
+.ft-bot{text-align:center;font-size:.76rem;color:var(--txt3);
+  max-width:1320px;margin:0 auto;
+  padding-top:24px;border-top:1px solid var(--bdr);}
+.ms-badge{display:inline-flex;align-items:center;gap:8px;
+  background:var(--bg3);border:1px solid var(--bdr);
+  border-radius:8px;padding:6px 14px;font-size:.76rem;color:var(--txt2);font-weight:700;}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .ft-grid{grid-template-columns:1fr;}
+  .sure-inner{gap:0;}
+  .sure-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.1);}
+  .sure-item:last-child{border-bottom:none;}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2.1rem;}
+  .hstats{gap:8px;}
+  .hs{padding:14px 16px;min-width:100px;}
+  .rm-wrap{flex-direction:column;}
+  .rm-phase{border-radius:14px!important;border-right:1px solid var(--bdr)!important;margin-bottom:8px;}
+  .mo-box{padding:24px 20px;}
+  .tb-val{font-size:2.8rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="spb"></div>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="logo-box">
+      <span class="logo-b">BUMI</span>
+      <span class="logo-a">ARMADA</span>
+    </div>
+    <div class="logo-txt">
+      <div class="t1">Bumi Armada × Microsoft AI</div>
+      <div class="t2">AI Transformation Strategy 2025 – 2028</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#usecases">Use Cases</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#savings">Savings</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+  <div class="nav-r">
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
+      <span id="themeIco">☀️</span><span id="themeTxt">Light Mode</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hbg"></div>
+  <div class="hgrid"></div>
+  <canvas id="pcanvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-pill">
+      <span class="pill-dot"></span>
+      Bumi Armada Berhad &nbsp;·&nbsp; World's 5th Largest FPSO Operator &nbsp;·&nbsp; AI Strategy 2025
+    </div>
+    <h1>Transforming Offshore Energy<br>with <span class="tg">Intelligent AI</span></h1>
+    <p class="hero-sub">
+      30 AI use cases across FPSO Operations, Maintenance &amp; Integrity, HSE, Finance, Procurement, Marine Operations, HR &amp; IT — powered by Microsoft's AI cloud — delivering safer, more reliable and more profitable offshore energy operations aligned to Bumi Armada's SURE values.
+    </p>
+    <div class="hstats">
+      <div class="hs"><div class="v">30</div><div class="l">AI Use Cases</div></div>
+      <div class="hs"><div class="v">8</div><div class="l">Departments</div></div>
+      <div class="hs"><div class="v">~RM 2.1B</div><div class="l">Annual Revenue</div></div>
+      <div class="hs"><div class="v">USD 280–450M</div><div class="l">Est. AI Value</div></div>
+      <div class="hs"><div class="v">6 FPSOs</div><div class="l">Global Fleet</div></div>
+      <div class="hs"><div class="v">10+</div><div class="l">Countries</div></div>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</section>
+
+<!-- ══════════════ SURE VALUES STRIP ══════════════ -->
+<div class="sure-strip">
+  <div class="sure-inner">
+    <div class="sure-item">
+      <div class="sure-icon">🛡️</div>
+      <div>
+        <div><span class="sure-ltr">S</span><span class="sure-title">AFE</span></div>
+        <div class="sure-desc">AI predicts incidents before they happen</div>
+      </div>
+    </div>
+    <div class="sure-item">
+      <div class="sure-icon">🤝</div>
+      <div>
+        <div><span class="sure-ltr">U</span><span class="sure-title">NITED</span></div>
+        <div class="sure-desc">AI connects teams across all oceans</div>
+      </div>
+    </div>
+    <div class="sure-item">
+      <div class="sure-icon">🌿</div>
+      <div>
+        <div><span class="sure-ltr">R</span><span class="sure-title">ESPONSIBLE</span></div>
+        <div class="sure-desc">AI drives ESG and emissions compliance</div>
+      </div>
+    </div>
+    <div class="sure-item">
+      <div class="sure-icon">⭐</div>
+      <div>
+        <div><span class="sure-ltr">E</span><span class="sure-title">XCELLENT</span></div>
+        <div class="sure-desc">AI optimises every operation for peak performance</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ USE CASES ══════════════ -->
+<section class="sec" id="usecases">
+  <div class="cont">
+    <div class="sec-hd">
+      <div class="sec-tag">⚡ 30 AI Use Cases</div>
+      <h2>AI Transformation Across Every Department</h2>
+      <p>Filter by department. Click any card to explore the full business case, Microsoft solution stack, implementation steps and expected value for Bumi Armada.</p>
+    </div>
+    <div class="dept-tabs" id="deptTabs">
+      <button class="dtab active" onclick="filter('all',this)">🏢 All (30)</button>
+      <button class="dtab" onclick="filter('fpso',this)">🛢️ FPSO Ops (5)</button>
+      <button class="dtab" onclick="filter('maint',this)">🔧 Maintenance (5)</button>
+      <button class="dtab" onclick="filter('hse',this)">⛑️ HSE (4)</button>
+      <button class="dtab" onclick="filter('finance',this)">💰 Finance (4)</button>
+      <button class="dtab" onclick="filter('proc',this)">📦 Procurement (4)</button>
+      <button class="dtab" onclick="filter('marine',this)">⚓ Marine (4)</button>
+      <button class="dtab" onclick="filter('hr',this)">👥 HR (2)</button>
+      <button class="dtab" onclick="filter('it',this)">🔐 IT &amp; Security (2)</button>
+    </div>
+    <div class="cg" id="cardGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════════ BENCHMARKS ══════════════ -->
+<section class="sec sec-alt" id="benchmarks">
+  <div class="cont">
+    <div class="sec-hd">
+      <div class="sec-tag">🌍 Global Benchmarks</div>
+      <h2>Offshore Energy Leaders in AI Transformation</h2>
+      <p>Leading FPSO and offshore energy companies are transforming with AI — giving Bumi Armada a proven, de-risked path to follow.</p>
+    </div>
+    <div class="co-grid" id="coGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════════ SAVINGS ══════════════ -->
+<section class="sec" id="savings">
+  <div class="cont">
+    <div class="sec-hd">
+      <div class="sec-tag">💹 Financial Impact</div>
+      <h2>Estimated Annual Value by Department</h2>
+      <p>Benchmarked against offshore oil &amp; gas industry data, Shell, SBM Offshore, TotalEnergies, McKinsey and Microsoft customer evidence for FPSO operators at comparable scale.</p>
+    </div>
+    <div class="sav-grid" id="savGrid"></div>
+    <div class="total-banner">
+      <div class="tb-inner">
+        <div class="tb-label">TOTAL ESTIMATED ANNUAL VALUE CREATION (YEAR 3+)</div>
+        <div class="tb-val">USD 280 – 450 Million</div>
+        <div class="tb-note">Based on Bumi Armada revenue ~USD 450M · Offshore AI ROI benchmarks 3–8× investment · Shell achieved 20% FPSO downtime reduction with Azure AI · SBM Offshore–SLB alliance targeting double-digit uptime improvement · Each 1% production uplift on Bumi Armada fleet ≈ USD 5–15M</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ROADMAP ══════════════ -->
+<section class="sec sec-alt" id="roadmap">
+  <div class="cont">
+    <div class="sec-hd">
+      <div class="sec-tag">🗺️ Implementation Roadmap</div>
+      <h2>Bumi Armada AI Transformation Journey</h2>
+      <p>A safety-first, phased approach that delivers measurable quick wins while building the data foundation for fleet-wide AI transformation.</p>
+    </div>
+    <div class="rm-wrap">
+      <div class="rm-phase">
+        <div class="rm-num">01</div>
+        <div class="rm-title">Foundation & Quick Wins</div>
+        <div class="rm-time">Months 1 – 6</div>
+        <ul class="rm-list">
+          <li>Microsoft 365 Copilot rollout</li>
+          <li>Azure IoT Hub connectivity</li>
+          <li>Power BI operational dashboards</li>
+          <li>AP invoice AI automation</li>
+          <li>HSE incident AI reporting</li>
+          <li>Data governance framework</li>
+        </ul>
+      </div>
+      <div class="rm-phase">
+        <div class="rm-num">02</div>
+        <div class="rm-title">Core Operational AI</div>
+        <div class="rm-time">Months 7 – 12</div>
+        <ul class="rm-list">
+          <li>Predictive maintenance — 1 FPSO pilot</li>
+          <li>Real-time process anomaly detection</li>
+          <li>Azure ML production models</li>
+          <li>Vessel performance AI</li>
+          <li>Spare parts forecasting</li>
+          <li>Copilot Studio HSE assistant</li>
+        </ul>
+      </div>
+      <div class="rm-phase">
+        <div class="rm-num">03</div>
+        <div class="rm-title">Intelligence at Scale</div>
+        <div class="rm-time">Months 13 – 18</div>
+        <ul class="rm-list">
+          <li>FPSO Digital Twin — pilot vessel</li>
+          <li>Fleet-wide predictive maintenance</li>
+          <li>Subsea asset AI monitoring</li>
+          <li>Emissions optimisation AI</li>
+          <li>AI contract intelligence</li>
+          <li>Crew planning AI tools</li>
+        </ul>
+      </div>
+      <div class="rm-phase">
+        <div class="rm-num">04</div>
+        <div class="rm-title">Advanced Transformation</div>
+        <div class="rm-time">Months 19 – 24</div>
+        <ul class="rm-list">
+          <li>Digital twin — full fleet rollout</li>
+          <li>Azure OpenAI control room copilot</li>
+          <li>AI-assisted PTW automation</li>
+          <li>Corrosion & integrity AI platform</li>
+          <li>OT/IT cybersecurity AI</li>
+          <li>AI production optimisation live</li>
+        </ul>
+      </div>
+      <div class="rm-phase">
+        <div class="rm-num">05</div>
+        <div class="rm-title">AI-First Operations</div>
+        <div class="rm-time">Months 25 – 36</div>
+        <ul class="rm-list">
+          <li>Microsoft Fabric AI data hub</li>
+          <li>Cross-fleet AI orchestration</li>
+          <li>Net-zero AI tracking platform</li>
+          <li>GenAI technical knowledge hub</li>
+          <li>AI-driven upstream expansion</li>
+          <li>Continuous model retraining</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <h3>Bumi Armada × Microsoft AI Transformation Strategy</h3>
+      <p>Bumi Armada Berhad is Malaysia's flagship international offshore energy company — the world's 5th largest FPSO operator with a global fleet spanning Nigeria, UK North Sea, India, and Southeast Asia. This AI transformation strategy leverages Microsoft's full AI cloud ecosystem to deliver on Bumi Armada's vision: to be the preferred provider of offshore production and support services — operating <strong>SAFELY</strong>, on time, within budget, with the lowest environmental footprint possible. SURE: Safe · United · Responsible · Excellent.</p>
+      <br>
+      <span class="ms-badge">
+        <svg width="16" height="16" viewBox="0 0 23 23" fill="none"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="12" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="12" width="10" height="10" fill="#00A4EF"/><rect x="12" y="12" width="10" height="10" fill="#FFB900"/></svg>
+        Powered by Microsoft AI Cloud
+      </span>
+    </div>
+    <div class="ft-col">
+      <h4>Departments</h4>
+      <ul>
+        <li>🛢️ FPSO Operations — 5 use cases</li>
+        <li>🔧 Maintenance &amp; Integrity — 5</li>
+        <li>⛑️ HSE — 4 use cases</li>
+        <li>💰 Finance — 4 use cases</li>
+        <li>📦 Procurement — 4 use cases</li>
+        <li>⚓ Marine Operations — 4 use cases</li>
+        <li>👥 HR &amp; People — 2 use cases</li>
+        <li>🔐 IT &amp; OT Security — 2 use cases</li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Microsoft Solutions</h4>
+      <ul>
+        <li>Azure OpenAI Service</li>
+        <li>Azure IoT Hub &amp; Digital Twins</li>
+        <li>Azure Machine Learning</li>
+        <li>Microsoft Copilot (M365)</li>
+        <li>Dynamics 365 Field Service</li>
+        <li>Microsoft Fabric &amp; Power BI</li>
+        <li>Microsoft Sentinel</li>
+        <li>Copilot Studio &amp; Power Automate</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    © 2025 Bumi Armada Berhad &nbsp;·&nbsp; SURE: Safe · United · Responsible · Excellent &nbsp;·&nbsp; AI Transformation Strategy &nbsp;·&nbsp; Powered by Microsoft &nbsp;·&nbsp; Confidential
+  </div>
+</footer>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div class="mo-ov" id="moOv" onclick="closeMoOv(event)">
+  <div class="mo-box" id="moBox"></div>
+</div>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* ─── DATA ────────────────────────────────────────────────────────── */
+const UC = [
+/* ══ FPSO OPERATIONS (5) ══ */
+{id:1,dept:'fpso',dL:'FPSO Operations',icon:'⚡',
+ title:'AI Production Optimisation & Yield Enhancement',
+ desc:'ML models continuously analyse live topsides process data to recommend optimal setpoints — maximising hydrocarbon recovery while reducing energy consumption across the FPSO fleet.',
+ sav:'USD 25–50M/yr',sd:'1–3% production uplift; ~500K additional barrels annually per FPSO',
+ ms:['Azure Machine Learning','Azure IoT Hub','Microsoft Fabric','Power BI Copilot'],
+ ch:'FPSO topsides involve hundreds of interdependent variables. Operators manually adjust setpoints, often leaving production below maximum recoverable rates — costing millions daily in unrealised revenue.',
+ sol:'Azure ML trains production optimisation models on OSDU-standard data and live DCS feeds. AI recommends optimal pressure, temperature, and flow setpoints per train. Microsoft Fabric unifies all production data across the fleet for benchmarking.',
+ imp:'Shell reported 20% FPSO downtime reduction using Azure AI. TotalEnergies achieved 2% production uplift on Angola/Nigeria FPSOs. Industry: every 1% uplift on Bumi Armada fleet = USD 5–15M annually.',
+ steps:['Connect FPSO DCS/SCADA to Azure IoT Hub via OPC-UA secure gateway','Build per-train optimisation models on 3 years of production history','Deploy real-time setpoint recommendations to operator HMI','Create fleet production benchmarking dashboard in Power BI Copilot','Continuously retrain models with new operational data monthly']},
+
+{id:2,dept:'fpso',dL:'FPSO Operations',icon:'🔭',
+ title:'Real-Time Process Anomaly Detection & Early Warning',
+ desc:'AI monitors 10,000+ sensor channels across all FPSO process systems, detecting subtle deviations 24–72 hours before they escalate to production upsets or safety-critical events.',
+ sav:'USD 15–30M/yr',sd:'Prevent 2–4 major unplanned shutdowns per year; each worth USD 1–5M/day',
+ ms:['Azure Stream Analytics','Azure Machine Learning','Azure IoT Hub','Power BI'],
+ ch:'Process upsets on FPSOs can halt production costing USD 1–5M per day, plus repair costs. Hundreds of alarms overwhelm operators — genuine early-warning signals are routinely missed.',
+ sol:'Azure Stream Analytics processes sensor telemetry at millisecond latency. Unsupervised ML models learn normal operating envelopes per process unit. AI-prioritised operator alerts filter alarm noise. Anomalies trigger automated work order creation in Dynamics 365.',
+ imp:'Industry: Each unplanned FPSO shutdown costs USD 1–5M/day. Preventing 3 major events annually = USD 15–30M. Shell\'s Azure AI analytics reduced offshore shutdown frequency by 40%.',
+ steps:['Deploy Azure IoT Edge modules on FPSO for sub-second local processing','Build normal-envelope ML models per separator, compressor, and heat exchanger','Configure Stream Analytics rules for multi-signal anomaly correlation','Create AI-prioritised alarm dashboard for control room operators','Integrate anomaly alerts with Dynamics 365 Field Service for work order auto-creation']},
+
+{id:3,dept:'fpso',dL:'FPSO Operations',icon:'🏗️',
+ title:'FPSO Digital Twin for Full Asset Lifecycle',
+ desc:'Azure Digital Twins creates a living 3D-connected model of each FPSO — integrating process, structural, mechanical and inspection data — enabling remote operations support and what-if simulation.',
+ sav:'USD 20–38M/yr',sd:'10–15% operational cost reduction; faster onshore engineering support',
+ ms:['Azure Digital Twins','Azure IoT Hub','Azure Synapse Analytics','Microsoft Fabric'],
+ ch:'FPSO data lives in disconnected silos across process historians, CMMS, inspection databases, and document management systems. Onshore engineers and clients lack real-time visibility into vessel state.',
+ sol:'Azure Digital Twins creates a unified, real-time digital representation of each FPSO connected to DCS, CMMS, structural sensors, and inspection records. Onshore teams access the full vessel state remotely. AI simulates operational decisions before execution.',
+ imp:'SBM Offshore–SLB 2025 alliance targets double-digit uptime improvement through digital twins. Cognite implementations save offshore engineers 90 min/day. For Bumi Armada: USD 20–38M operational cost impact.',
+ steps:['Survey and model all FPSO systems in Azure Digital Twins topology','Connect live DCS, CMMS, and structural sensor streams','Build onshore remote operations centre dashboard','Enable what-if simulation for planned maintenance and interventions','Integrate with inspection management for risk-based inspection optimisation']},
+
+{id:4,dept:'fpso',dL:'FPSO Operations',icon:'💨',
+ title:'Flaring & Emissions AI Optimisation',
+ desc:'AI analyses flaring patterns and process conditions in real time to minimise non-essential flaring, reduce methane emissions, and ensure compliance — directly supporting Bumi Armada\'s GHG reduction commitments.',
+ sav:'USD 5–12M/yr',sd:'30–50% flaring reduction; carbon credit value + regulatory fine avoidance',
+ ms:['Azure Machine Learning','Azure IoT Hub','Microsoft Sustainability Manager','Power BI'],
+ ch:'Bumi Armada has committed publicly to methane and GHG reduction. Flaring is the primary emission source across Nigeria, UK, and India operations. Regulatory scrutiny and carbon pricing are intensifying globally.',
+ sol:'Azure ML analyses real-time flare data against process conditions to identify elimination and reduction opportunities. AI predicts flaring events and recommends preventive process adjustments. Microsoft Sustainability Manager automates multi-jurisdiction ESG reporting.',
+ imp:'IEA: Flaring optimisation AI reduces operational methane 40–60%. Carbon credit value + fine avoidance on Bumi Armada\'s global fleet = USD 5–12M annually. ESG credibility enables access to green financing.',
+ steps:['Install flow and composition IoT sensors on all FPSO flare systems','Build Azure ML flaring prediction and process optimisation model','Integrate with Microsoft Sustainability Manager for automated Scope 1 reporting','Create flaring performance dashboard for ESG and regulatory reporting','Configure jurisdiction-specific flaring alerts (Nigeria, UKCS, India)']},
+
+{id:5,dept:'fpso',dL:'FPSO Operations',icon:'🤖',
+ title:'AI-Assisted Control Room Operator Copilot',
+ desc:'Azure OpenAI powers an intelligent assistant for FPSO control room operators — retrieving procedures, answering technical questions, analysing live process data, and drafting shift handover reports in natural language.',
+ sav:'USD 3–8M/yr',sd:'30% faster incident response; 2 hrs/shift saved per operator; reduced human error',
+ ms:['Azure OpenAI Service','Microsoft Copilot Studio','Azure AI Search','SharePoint'],
+ ch:'Operators manage hundreds of systems and consult lengthy procedures under pressure. Critical knowledge is locked in documents and the minds of experienced engineers. Shift handovers are time-consuming and inconsistently documented.',
+ sol:'Copilot Studio deploys an AI assistant into control room workstations. Operators ask plain-English questions: "What is the procedure for high separator pressure?" AI retrieves live process context, relevant procedures, and historical incident data simultaneously.',
+ imp:'Offshore operators spend 2+ hours/shift searching for procedures and data. AI reduces this by 80%. Shell\'s AI operations assistant reportedly improved decision speed by 10× in trials. Faster decisions prevent costly process upsets.',
+ steps:['Index all FPSO procedures, P&IDs, and lessons learnt in Azure AI Search','Fine-tune Azure OpenAI model on FPSO operations vocabulary','Build Copilot Studio assistant with live DCS data integration','Deploy on control room workstations with appropriate safety interlocks','Create shift handover report automation with AI narrative generation']},
+
+/* ══ MAINTENANCE & INTEGRITY (5) ══ */
+{id:6,dept:'maint',dL:'Maintenance & Integrity',icon:'🔮',
+ title:'Predictive Maintenance for Critical Rotating Equipment',
+ desc:'IoT sensors on compressors, pumps, turbines and generators stream vibration, temperature and performance data to Azure AI — predicting failures days before they occur to eliminate unplanned shutdowns.',
+ sav:'USD 30–55M/yr',sd:'40% reduction in unplanned downtime; 25% maintenance OPEX reduction fleet-wide',
+ ms:['Azure IoT Hub','Azure Machine Learning','Dynamics 365 Field Service','Power BI'],
+ ch:'FPSO critical equipment failures trigger unplanned shutdowns costing USD 1–5M/day in production loss plus repair. Reactive maintenance is 3–5× more expensive than predictive. Traditional condition monitoring lacks real-time AI analysis.',
+ sol:'Azure IoT Hub ingests multi-parameter equipment telemetry. Per-equipment-class ML models detect failure precursors 2–14 days in advance. Dynamics 365 Field Service auto-creates work orders scheduled during the next planned maintenance window to avoid production impact.',
+ imp:'Shell and BP report 25–40% maintenance cost reduction with Azure ML predictive maintenance. An offshore operator using Azure prevented failures adding 500K+ barrels/year. SBM Offshore rolled out similar technology across Brazilian FPSO fleet in 2025.',
+ steps:['Deploy IoT sensors (vibration, temperature, oil analysis) on all critical equipment','Configure Azure IoT Hub with equipment telemetry pipelines','Train failure prediction models per equipment class on 3-year history','Integrate predictions with Dynamics 365 Field Service work order automation','Create maintenance risk dashboard ranked by probability × consequence']},
+
+{id:7,dept:'maint',dL:'Maintenance & Integrity',icon:'🔩',
+ title:'Corrosion & Structural Integrity AI Monitoring',
+ desc:'AI analyses corrosion sensor networks, ultrasonic thickness measurements, and inspection records to predict corrosion growth and structural degradation — enabling risk-based inspection optimisation.',
+ sav:'USD 10–22M/yr',sd:'30% inspection cost reduction; prevent structural failures worth USD 50–100M+',
+ ms:['Azure Machine Learning','Azure Digital Twins','Microsoft Fabric','Power BI'],
+ ch:'Corrosion is the leading cause of FPSO integrity challenges. Time-based inspection is inefficient — over-inspecting low-risk areas while potentially missing high-risk zones. Manual data analysis is slow and inconsistent.',
+ sol:'Azure ML integrates corrosion sensor data, UT thickness history, environmental exposure, and coating condition to predict growth rates per structural zone. Risk-ranked inspection plans replace time-based schedules. Azure Digital Twins visualises vessel structural health in 3D.',
+ imp:'DNV and Lloyd\'s Register: AI RBI reduces inspection costs 25–35% while improving safety outcomes. Preventing one structural incident on an FPSO saves USD 50–100M+. Bumi Armada\'s multi-vessel fleet amplifies the impact.',
+ steps:['Integrate corrosion sensor and UT data into Azure ML workspace','Build corrosion rate prediction models per structural zone and material','Deploy risk-ranking algorithm replacing time-based inspection schedules','Visualise structural health in Azure Digital Twins 3D model','Automate inspection report generation with AI-predicted risk scores and priorities']},
+
+{id:8,dept:'maint',dL:'Maintenance & Integrity',icon:'📋',
+ title:'AI Work Order Optimisation & Maintenance Scheduling',
+ desc:'Dynamics 365 Field Service AI optimally schedules maintenance across the fleet — balancing production priorities, offshore logistics, technician competencies, and spare parts availability.',
+ sav:'USD 5–11M/yr',sd:'20% increase in maintenance productivity; 15% reduction in offshore mobilisation costs',
+ ms:['Dynamics 365 Field Service','Azure ML','Azure Maps','Microsoft Teams'],
+ ch:'Maintenance planning across a global FPSO fleet involves complex logistics — helicopter slots, marine transfers, multi-discipline crews, weather windows, and production impact. Poor scheduling causes costly waiting time and unnecessary production deferral.',
+ sol:'Dynamics 365 Field Service AI optimises work order scheduling using 15+ constraint variables: technician skills, vessel assignment, production impact, spare parts availability, and weather forecasts. AI bundles related tasks to minimise mobilisations.',
+ imp:'Microsoft: D365 Field Service AI increases technician productivity 20% and first-time-fix rates 15%. Offshore mobilisation cost reduction alone — at USD 15–25K/day per specialist — yields USD 5–11M annually for Bumi Armada\'s fleet.',
+ steps:['Implement Dynamics 365 Field Service across all FPSO maintenance teams','Profile all technician skills, certificates, and current vessel assignments','Configure AI scheduling with offshore logistics constraints and production impact scores','Integrate with procurement for spare parts availability validation','Create fleet maintenance planning dashboard for Operations Managers']},
+
+{id:9,dept:'maint',dL:'Maintenance & Integrity',icon:'🌊',
+ title:'Subsea Asset & Riser Integrity AI Management',
+ desc:'AI monitors subsea well data, riser integrity sensors, and ROV inspection records to predict subsea equipment health — optimising intervention timing and reducing costly deepwater emergencies.',
+ sav:'USD 8–18M/yr',sd:'40% fewer unplanned subsea interventions; each avoided DSV/ROV mobilisation saves USD 2–5M',
+ ms:['Azure Machine Learning','Azure IoT Hub','Microsoft Fabric','Power BI'],
+ ch:'Subsea assets — wellheads, risers, umbilicals, flowlines — are expensive and technically challenging to inspect and repair. Unplanned interventions requiring Dive Support Vessels or ROVs can cost USD 2–5M+ per event.',
+ sol:'Azure ML continuously analyses subsea sensor data (pressure, temperature, acoustic emission), corrosion readings, and production data to calculate equipment health scores. AI optimises intervention scheduling to bundle multiple tasks per vessel mobilisation, minimising total cost.',
+ imp:'Industry: AI subsea monitoring reduces unplanned interventions by 30–50%. Bumi Armada\'s operations in the North Sea, Nigeria, and India all rely on complex subsea infrastructure where intervention costs are significant.',
+ steps:['Connect subsea sensor systems to Azure IoT Hub via FPSO topside data acquisition','Build subsea equipment health models in Azure ML per asset class','Integrate ROV inspection data and historical failure records','Create unified subsea asset health dashboard with intervention cost modelling','Automate intervention scheduling recommendations optimised for multi-task mobilisations']},
+
+{id:10,dept:'maint',dL:'Maintenance & Integrity',icon:'📦',
+ title:'AI Spare Parts Optimisation for Offshore Logistics',
+ desc:'Azure ML predicts spare parts demand per FPSO based on equipment health, failure history and production schedule — ensuring critical parts are on-vessel without over-stocking.',
+ sav:'USD 4–9M/yr',sd:'25% reduction in spare parts inventory capital; 92%+ critical availability',
+ ms:['Azure Machine Learning','Dynamics 365 Supply Chain','Microsoft Fabric','Power BI'],
+ ch:'FPSO spare parts stockouts trigger extended production outages while overstocking ties up capital. Offshore replenishment logistics are costly — every supply vessel run not avoided wastes USD 15–25K.',
+ sol:'Azure ML links equipment health predictions to spare parts BOMs to forecast consumption per vessel. Dynamics 365 auto-generates replenishment orders timed with PSV schedules. AI optimises on-vessel vs. onshore warehouse split per criticality class.',
+ imp:'Offshore spare parts represent 15–20% of maintenance OPEX. AI optimisation reduces capital by 25% while improving availability. For Bumi Armada\'s 6 FPSO fleet at USD 2–3M annual parts per vessel: USD 4–9M total savings.',
+ steps:['Link equipment failure probability models to spare parts BOMs in Azure ML','Create spare parts consumption forecasting model per vessel','Integrate forecasts with Dynamics 365 Supply Chain for auto-replenishment','Connect PSV scheduling system for logistics-optimised ordering','Deploy spare parts dashboard for logistics planners across all vessels']},
+
+/* ══ HSE (4) ══ */
+{id:11,dept:'hse',dL:'HSE — Safety & Environment',icon:'⛑️',
+ title:'AI Safety Incident Prediction & Prevention',
+ desc:'AI analyses leading safety indicators — near misses, observations, workload, weather, and historical patterns — to calculate daily safety risk scores per vessel and trigger proactive interventions.',
+ sav:'USD 5–15M/yr',sd:'30–50% reduction in recordable incidents; each LTI avoided saves USD 300K+ direct costs',
+ ms:['Azure Machine Learning','Power BI','Microsoft Teams','Power Automate'],
+ ch:'Despite Bumi Armada\'s strong safety culture, offshore environments present persistent risks. Patterns in near misses and observations that predict future incidents are difficult to identify manually across a global multi-vessel operation.',
+ sol:'Azure ML analyses all safety observations, near misses, work orders, weather, and workload data to calculate daily risk scores per vessel. High-risk alerts trigger targeted safety interventions. AI identifies systemic risk patterns across the fleet enabling proactive campaigns.',
+ imp:'HSE regulators: AI predictive safety programmes reduce recordable incidents by 30–50%. Industry: each LTI costs USD 300K+ direct. Avoiding 20 recordable incidents per year across a 6-FPSO fleet saves USD 5–15M — not counting reputational and regulatory value.',
+ steps:['Digitise all safety observations and near-miss reports into unified Azure ML workspace','Build incident prediction model using 50+ leading indicator variables per vessel','Create daily vessel safety risk score dashboard for HSE Managers and OIMs','Configure automated intervention alerts in Teams for high-risk score days','Generate monthly fleet-wide HSE AI trend reports for Bumi Armada Board']},
+
+{id:12,dept:'hse',dL:'HSE — Safety & Environment',icon:'📜',
+ title:'Intelligent Permit-to-Work Automation',
+ desc:'AI assists in PTW conflict detection, simultaneous operations (SIMOPS) analysis, and isolation verification — reducing errors in the most safety-critical administrative process on any FPSO.',
+ sav:'USD 2–6M/yr',sd:'50% faster PTW cycle; eliminate SIMOPS conflicts; avoid major PTW incidents',
+ ms:['Microsoft Copilot Studio','Azure OpenAI Service','Power Automate','Dynamics 365'],
+ ch:'Offshore PTW processes involve simultaneous permits across complex systems. Permit conflicts where concurrent work activities interact dangerously are a known cause of major offshore incidents. Manual conflict checking is slow and error-prone under operational pressure.',
+ sol:'Azure OpenAI powers intelligent PTW conflict detection, cross-referencing all active permits against isolation schedules, equipment state, and area boundaries in real time. Copilot Studio assists supervisors in drafting compliant permits. Power Automate manages the approval workflow.',
+ imp:'Industry data: PTW errors contribute to 30–40% of offshore incidents. AI conflict detection reduces permit errors by 80%. Preventing one major PTW-related incident saves USD 5–50M in direct costs, regulatory fines, and reputational damage.',
+ steps:['Digitise PTW process in Power Automate with AI validation layer','Build Azure OpenAI permit conflict and SIMOPS detection engine','Create isolation management integration with CMMS and P&ID database','Deploy Copilot Studio PTW assistant for permit writers and isolating authorities','Generate automated SIMOPS risk assessments and PTW analytics reports']},
+
+{id:13,dept:'hse',dL:'HSE — Safety & Environment',icon:'🌿',
+ title:'ESG Reporting Automation & Net-Zero Pathway Tracking',
+ desc:'Microsoft Sustainability Manager automatically collects, calculates, and reports GHG emissions, energy consumption, and ESG KPIs across all global FPSO operations — supporting Bumi Armada\'s public sustainability commitments.',
+ sav:'USD 1–4M/yr',sd:'80% reduction in ESG reporting effort; regulatory compliance; access to green financing',
+ ms:['Microsoft Sustainability Manager','Microsoft Fabric','Power BI','Azure AI'],
+ ch:'Bumi Armada has committed to methane and GHG reduction targets visible on their website. Manual ESG data collection across operations in Nigeria, UK, India, and Malaysia is labour-intensive and inconsistent between jurisdictions.',
+ sol:'Microsoft Sustainability Manager connects IoT emission sensors, fuel records, and activity data to automatically calculate Scope 1, 2, and 3 emissions per IPCC/GHG Protocol methodology. Automated reports generated for Bursa Malaysia, SEC, client ESG audits, and industry benchmarks.',
+ imp:'Bumi Armada\'s methane and GHG commitments are publicly stated KPIs. Green financing access (green bonds, ESG-linked facilities) requires verified emissions data. Automated compliance avoids regulatory fines increasing under global carbon pricing frameworks.',
+ steps:['Connect flaring IoT, fuel consumption, and activity records to Microsoft Sustainability Manager','Configure Scope 1, 2, 3 calculations per jurisdiction and IPCC methodology','Create net-zero pathway dashboard with scenario planning for Bumi Armada Board','Automate regulatory emission reports for Nigeria, UK, India, and Malaysia','Generate client-facing ESG performance reports for all FPSO charter contracts']},
+
+{id:14,dept:'hse',dL:'HSE — Safety & Environment',icon:'🆘',
+ title:'Real-Time Personnel Tracking & Emergency Response AI',
+ desc:'RFID/Bluetooth wearables integrated with Azure IoT provide real-time personnel locations across all FPSOs, with AI-validated muster counts and automated emergency coordination — protecting every person on board.',
+ sav:'USD 1–3M/yr',sd:'100% muster accuracy; 60% faster emergency response; regulatory compliance',
+ ms:['Azure IoT Hub','Power BI','Microsoft Teams','Azure AI'],
+ ch:'Accurate mustering is life-critical during offshore emergencies. Traditional roll-call is slow in high-stress conditions. Dynamic crew compositions with frequent personnel changes make accurate POB management complex across a global fleet.',
+ sol:'RFID/Bluetooth wearables connected to Azure IoT Hub provide real-time personnel location tracking per muster station. AI validates muster status automatically and flags unaccounted individuals in seconds. Teams integration enables instant coordination with onshore Emergency Response Teams.',
+ imp:'Offshore mustering regulations require completion within strict timeframes. AI-assisted mustering achieves 100% accuracy vs. 85–90% manual accuracy. Beyond compliance, real-time tracking enables faster emergency medical response and man-overboard recovery.',
+ steps:['Deploy RFID/Bluetooth wearables and readers across all FPSO muster zones','Connect location data to Azure IoT Hub with real-time dashboard','Build AI muster validation with automated head-count anomaly alerting','Integrate with Microsoft Teams for onshore Emergency Response Team coordination','Automate daily POB reports and muster drill performance analytics']},
+
+/* ══ FINANCE (4) ══ */
+{id:15,dept:'finance',dL:'Finance',icon:'🧾',
+ title:'AI Invoice Processing & Accounts Payable Automation',
+ desc:'Azure AI Document Intelligence reads, validates, and three-way-matches vendor invoices from any format — automatically routing for approval and posting to Dynamics 365 Finance, eliminating manual keying.',
+ sav:'USD 2–4M/yr',sd:'75% AP cost reduction; 90% faster invoice cycle; improved cash flow visibility',
+ ms:['Power Automate','Azure AI Document Intelligence','Dynamics 365 Finance','Microsoft Copilot'],
+ ch:'Bumi Armada procures from vendors across 10+ countries with invoices in multiple currencies, languages, and formats. Manual processing causes payment delays, supplier relationship friction, and poor cash flow visibility across complex joint-venture structures.',
+ sol:'Azure AI Document Intelligence extracts invoice data from PDF, email, and scanned documents in 40+ languages. Power Automate performs three-way matching (PO/GRN/invoice) in Dynamics 365. Copilot drafts exception resolution communications for the AP team.',
+ imp:'Deloitte: AI invoice automation reduces AP processing costs 70–80%. For Bumi Armada with USD 500M+ annual procurement spend, improved payment timing also reduces supply chain financing costs by USD 1–2M.',
+ steps:['Deploy Azure AI Document Intelligence for multi-currency, multi-language extraction','Build three-way matching workflow in Power Automate with Dynamics 365 integration','Configure intelligent exception handling with Copilot-assisted resolution drafting','Create AP performance dashboard with days-payable-outstanding tracking','Automate vendor payment notifications and early-payment discount alerts']},
+
+{id:16,dept:'finance',dL:'Finance',icon:'📊',
+ title:'Revenue Forecasting & Contract Performance Analytics',
+ desc:'AI analyses FPSO charter contract structures, production uptime, and oil price scenarios to forecast revenue, EBITDA, and debt service capacity — giving the CFO real-time financial visibility.',
+ sav:'USD 3–7M/yr',sd:'Optimise USD 1B+ debt management; reduce hedging costs; improve capital allocation',
+ ms:['Microsoft Fabric','Azure Machine Learning','Power BI Copilot','Dynamics 365 Finance'],
+ ch:'Bumi Armada\'s revenue depends on complex long-term charter contracts with uptime-linked tariffs, oil-price mechanisms, and performance bonuses. Forecasting future cash flows requires analysing hundreds of contract variables — currently done manually in spreadsheets.',
+ sol:'Microsoft Fabric integrates contract data, operational performance, and market data into a unified financial model. Azure ML forecasts revenue per vessel under multiple oil-price and uptime scenarios. Power BI Copilot provides CFO-ready natural-language scenario analysis.',
+ imp:'Bumi Armada carries USD 1B+ in debt. Better cash flow forecasting enables optimal hedging and debt repayment decisions, saving USD 3–7M in annual financing costs. Scenario planning capability also supports MISC merger evaluation.',
+ steps:['Build contract data model in Microsoft Fabric integrating all charter terms','Train revenue forecasting models on production history and macro scenarios','Create CFO scenario dashboard with natural language queries in Power BI Copilot','Integrate with treasury system for automated debt service coverage monitoring','Automate Board reporting with AI-generated financial commentary and variance analysis']},
+
+{id:17,dept:'finance',dL:'Finance',icon:'🔍',
+ title:'Financial Anomaly Detection & Fraud Prevention',
+ desc:'AI continuously monitors all transactions across global subsidiaries for anomalies, duplicates, and fraud — providing real-time financial governance across 10+ countries including high-risk jurisdictions.',
+ sav:'USD 1–4M/yr',sd:'Prevent financial leakage; 75% faster fraud detection; regulatory compliance across jurisdictions',
+ ms:['Azure Machine Learning','Microsoft Sentinel','Dynamics 365 Finance','Power Automate'],
+ ch:'Bumi Armada operates across jurisdictions including Nigeria that present financial governance challenges. Complex JV structures and project financing arrangements create multiple financial control points requiring constant monitoring.',
+ sol:'Azure ML monitors all transactions for anomalous patterns — duplicate payments, unusual vendor activity, off-cycle transactions, and unauthorised approvals. Microsoft Sentinel integrates financial system access monitoring. Power Automate freezes suspicious transactions automatically pending review.',
+ imp:'KPMG: AI financial monitoring reduces fraud losses 50–60% and detection time 75%. For Bumi Armada operating across complex multi-jurisdiction structures, proactive anomaly detection is a critical governance control.',
+ steps:['Connect Dynamics 365 Finance to Azure ML anomaly detection pipeline','Train transaction fraud model on global historical payment data','Build integration with Microsoft Sentinel for IT-financial security correlation','Configure automated transaction hold workflow in Power Automate','Create Group Internal Audit compliance monitoring dashboard with AI risk scoring']},
+
+{id:18,dept:'finance',dL:'Finance',icon:'📈',
+ title:'Automated Financial Reporting & Board Analytics',
+ desc:'Power BI Copilot and Microsoft 365 Copilot automate multi-entity financial consolidation, variance analysis, and Board pack preparation — compressing the month-end close from weeks to days.',
+ sav:'USD 0.5–2M/yr',sd:'60% faster reporting cycle; 5 FTE equivalent freed for value-adding analysis',
+ ms:['Power BI Copilot','Microsoft 365 Copilot','Dynamics 365 Finance','Microsoft Fabric'],
+ ch:'Monthly consolidation across Nigerian, UK, Indian, and Malaysian subsidiaries with different accounting frameworks is extremely time-consuming. Board reports require extensive manual data gathering, leaving limited time for analysis.',
+ sol:'Microsoft Fabric automates multi-entity consolidation. Power BI Copilot generates variance commentary automatically. Microsoft 365 Copilot drafts Board narrative in Word from structured data. Automated distribution via Power Automate.',
+ imp:'Deloitte: AI closes the financial reporting cycle 60% faster. For Bumi Armada\'s complex multi-entity structure, this frees senior finance capability for MISC merger evaluation, debt restructuring, and strategic planning.',
+ steps:['Build multi-entity consolidation model in Microsoft Fabric with FX translation','Configure Power BI Copilot with Bumi Armada chart of accounts and KPI definitions','Create Board pack template with Copilot narrative generation capability','Automate management accounts distribution via Power Automate','Deploy natural language financial query tool for CFO, CEO, and Board members']},
+
+/* ══ PROCUREMENT (4) ══ */
+{id:19,dept:'proc',dL:'Procurement & Supply Chain',icon:'🏆',
+ title:'AI Vendor Risk Intelligence & Supply Chain Monitoring',
+ desc:'AI continuously monitors supplier performance, financial health, and geopolitical risk across Bumi Armada\'s global supply chain — providing early warning of disruptions that could affect offshore operations.',
+ sav:'USD 3–7M/yr',sd:'Prevent supply disruptions worth USD 1–5M/day production impact; 1–2% COGS reduction',
+ ms:['Azure AI','Dynamics 365 Supply Chain','Power BI','Microsoft Copilot for Finance'],
+ ch:'Bumi Armada\'s offshore operations depend on timely delivery of critical equipment across Nigeria, India, and UK. Supplier delays or failures directly translate to production deferral at USD 1–5M per day. Current supply chain visibility is reactive.',
+ sol:'Azure AI aggregates vendor performance from ERP, external news, financial ratings, and logistics data to generate real-time supplier risk scores. Early warnings of financial distress, geopolitical disruption, or quality failures trigger procurement intervention before operational impact.',
+ imp:'Gartner: AI supply chain risk management reduces disruption costs 20–30%. For offshore operations where one critical part shortage can cost USD 1M+/day, proactive risk intelligence pays for itself in a single avoided incident.',
+ steps:['Aggregate all vendor performance data from Dynamics 365 and external intelligence sources','Build AI vendor risk scoring model combining financial, performance, and external signals','Create supply chain risk heatmap by region, vendor, and criticality tier','Configure automated procurement intervention alerts for high-risk supplier events','Integrate vendor risk scores into procurement approval workflows in Dynamics 365']},
+
+{id:20,dept:'proc',dL:'Procurement & Supply Chain',icon:'📋',
+ title:'AI Contract Intelligence & Negotiation Analytics',
+ desc:'Azure OpenAI reviews procurement contracts in minutes — extracting key commercial terms, flagging risk clauses, benchmarking against market standards, and generating negotiation briefings for the procurement team.',
+ sav:'USD 1–4M/yr',sd:'0.5–1% improvement on USD 200M+ annual spend; 85% faster contract review',
+ ms:['Azure OpenAI Service','Microsoft 365 Copilot','SharePoint','Power Automate'],
+ ch:'Procurement contracts for offshore equipment and specialist services are highly complex with significant commercial consequences. Specialist offshore contracting expertise is scarce. Unfavourable terms are sometimes accepted due to time pressure.',
+ sol:'Azure OpenAI extracts and analyses contract terms — force majeure, indemnity, payment, performance guarantees, and IP. AI benchmarks against Bumi Armada standards and LOGIC/AIPN norms. Copilot generates negotiation briefings automatically. Power Automate manages contract lifecycle reminders.',
+ imp:'EY: AI contract analysis reduces review time 85% and improves contract value realisation 2–5%. Bumi Armada\'s complex FPSO charter and EPCI contracts represent USD 100M+ in annual contracted value where commercial terms directly impact EBITDA.',
+ steps:['Deploy Azure OpenAI contract analysis model on full contract document library in SharePoint','Build offshore contract clause standards library (LOGIC/AIPN benchmarks)','Create automated contract deviation flagging with risk scoring','Integrate Copilot negotiation briefing generation in Microsoft Word','Build contract analytics dashboard for Group Head of Procurement and Legal']},
+
+{id:21,dept:'proc',dL:'Procurement & Supply Chain',icon:'🚁',
+ title:'Offshore Logistics & Supply Chain Optimisation AI',
+ desc:'AI optimises the planning and execution of supply vessel and helicopter logistics — maximising cargo utilisation, reducing vessel waiting time, and ensuring critical materials reach FPSOs on time.',
+ sav:'USD 4–9M/yr',sd:'15–25% offshore logistics cost reduction; 30% reduction in vessel waiting time',
+ ms:['Azure Maps','Azure Machine Learning','Dynamics 365 Supply Chain','Power BI'],
+ ch:'Offshore logistics — PSV scheduling, helicopter slots, customs clearance, and cargo manifesting — are extremely expensive across Nigeria, UK, and India. Poor planning leads to vessel standby, missed weather windows, and critical materials arriving late.',
+ sol:'Azure ML optimises PSV and helicopter schedules based on cargo demand, vessel availability, weather forecasts, and port constraints. AI cargo planning maximises lift utilisation and bundles orders. Real-time logistics dashboards provide full offshore supply chain visibility.',
+ imp:'PSV day rates are USD 15–25K/day. Reducing standby days by 30% across a 6-FPSO global fleet = USD 4–9M annually. Weather window optimisation reduces total mobilisations. Critical parts delivery improvement prevents production deferral.',
+ steps:['Integrate all offshore cargo and logistics data into Azure ML workspace','Build PSV and helicopter schedule optimisation model with weather integration','Connect Azure Maps for port and vessel position real-time visibility','Create cargo planning dashboard with AI-optimised manifests per voyage','Automate customs documentation generation for Nigeria and India operations']},
+
+{id:22,dept:'proc',dL:'Procurement & Supply Chain',icon:'💡',
+ title:'Spend Analytics & Category Strategy AI',
+ desc:'Microsoft Fabric consolidates all global procurement spend while AI categorises, benchmarks, and surfaces savings opportunities — ensuring every procurement decision is data-driven and value-maximising.',
+ sav:'USD 2–5M/yr',sd:'2–4% spend reduction through category consolidation and strategic sourcing',
+ ms:['Microsoft Fabric','Power BI Copilot','Azure AI','Dynamics 365 Finance'],
+ ch:'Procurement spend across multiple JV entities and operating subsidiaries lacks central visibility. Category strategies are inconsistent globally, leading to missed volume discounts and fragmented supplier relationships that weaken negotiating leverage.',
+ sol:'Microsoft Fabric consolidates spend from all entities. Azure AI categorises 95%+ of spend accurately using offshore-specific taxonomy. Power BI Copilot provides natural-language analytics for category managers. AI identifies top saving opportunities ranked by feasibility and value.',
+ imp:'KPMG: Spend analytics reveals 3–8% savings in complex procurement environments. For Bumi Armada\'s USD 200M+ annual spend across a global fleet, a 2% improvement = USD 4M — achievable within 12 months of deployment.',
+ steps:['Build spend data lake in Microsoft Fabric from all global ERP and JV entity sources','Deploy AI spend categorisation with offshore and energy-specific taxonomy','Create spend analytics Power BI Copilot app for category managers','Set maverick spend and preferred supplier compliance monitoring alerts','Generate monthly AI-powered category strategy briefings for CPO and CFO']},
+
+/* ══ MARINE OPERATIONS (4) ══ */
+{id:23,dept:'marine',dL:'Marine & Vessel Operations',icon:'⛽',
+ title:'Vessel Performance Monitoring & Fuel Optimisation',
+ desc:'AI analyses vessel performance data — hull condition, engine load, speed, trim, and weather — to continuously optimise fuel consumption across Bumi Armada\'s OSV and support vessel fleet.',
+ sav:'USD 3–7M/yr',sd:'8–15% fuel cost reduction; direct Scope 1 emission reduction; extended hull life',
+ ms:['Azure IoT Hub','Azure Machine Learning','Microsoft Sustainability Manager','Power BI'],
+ ch:'Fuel is the single largest operating cost for Bumi Armada\'s marine fleet. Vessels operating sub-optimally waste significant fuel. Rising carbon pricing and client ESG requirements make fuel efficiency increasingly critical to competitiveness.',
+ sol:'Azure IoT ingests real-time vessel performance data. Azure ML identifies optimal speed-power curves per vessel accounting for hull fouling, weather, and loading. AI recommends trim and speed adjustments to masters and fleet managers. Emission savings tracked in Microsoft Sustainability Manager.',
+ imp:'Maersk and BW Group report 10–15% fuel savings with AI vessel optimisation. For Bumi Armada\'s OSV fleet at USD 20–30M annual fuel spend: USD 3–7M savings plus carbon credit value from emission reduction.',
+ steps:['Install performance monitoring IoT sensors across OSV and support vessel fleet','Build vessel-specific speed-power models in Azure ML per vessel class','Create real-time voyage optimisation dashboard for vessel masters and fleet managers','Integrate with Microsoft Sustainability Manager for Scope 1 emission tracking','Configure fuel performance alerts for vessels deviating from optimal profiles']},
+
+{id:24,dept:'marine',dL:'Marine & Vessel Operations',icon:'🗺️',
+ title:'AI Voyage Planning & Weather Routing Optimisation',
+ desc:'Azure AI integrates multi-source weather forecasting, ocean current data, and vessel performance models to recommend optimal voyage routes — minimising transit time, fuel burn, and weather risk.',
+ sav:'USD 2–4M/yr',sd:'25% reduction in weather-related delays; 10% transit time reduction',
+ ms:['Azure Maps','Azure AI','Azure IoT Hub','Power BI'],
+ ch:'Offshore vessels operate in challenging marine environments globally. Weather delays cost USD 15–25K/vessel/day in charter equivalent. Sub-optimal routing leads to excess fuel burn, schedule delays, crew fatigue, and FPSO supply disruptions.',
+ sol:'Azure AI integrates 7-day multi-model weather forecasts, ocean current data, and vessel-specific performance models to compute optimal route options with cost-benefit analysis. Masters receive AI route recommendations with full trade-off visibility.',
+ imp:'DNV: AI voyage optimisation reduces weather delays 25–40% and fuel costs 5–10%. For Bumi Armada\'s active vessel operations globally: USD 2–4M annual cost reduction plus improved FPSO supply chain reliability.',
+ steps:['Integrate multi-source weather and ocean current APIs with Azure AI routing engine','Build vessel-specific performance constraint models per vessel class','Create route optimisation dashboard for fleet operations centre','Deploy master notification system with AI route and fuel estimates','Track routing performance vs. AI recommendations for continuous model improvement']},
+
+{id:25,dept:'marine',dL:'Marine & Vessel Operations',icon:'👨‍✈️',
+ title:'AI Crew Management & Rotation Optimisation',
+ desc:'Azure ML optimises the complex logistics of multi-national crew rotations — scheduling, competency matching, visa compliance, travel logistics, and welfare — across Bumi Armada\'s global fleet of diverse nationalities.',
+ sav:'USD 2–5M/yr',sd:'15% crew travel cost reduction; eliminate compliance gaps; improve crew retention',
+ ms:['Microsoft Copilot for HR','Azure ML','Dynamics 365','Microsoft Teams'],
+ ch:'Bumi Armada operates with multinational crews across vessels in Nigeria, UK, India, and Asia. Crew rotation planning must balance competency requirements, OPITO certifications, visa regulations, travel costs, and crew welfare — an enormously complex optimisation problem.',
+ sol:'Azure ML optimises rotations considering competency matching, training expiry, visa status, travel costs, and crew preference data. Automated certification expiry alerts prevent compliance gaps. Teams integration provides offshore crews with seamless communication and document access.',
+ imp:'Offshore crew travel typically represents 10–15% of FPSO operational costs. AI optimisation reduces travel costs by 15% and compliance incidents by 90%. Improved crew satisfaction from better rotation planning reduces costly specialist turnover.',
+ steps:['Build crew competency and certification database in Dynamics 365 HR module','Train rotation optimisation model on cost, compliance, and preference constraints','Integrate real-time visa tracking and travel booking systems','Deploy Microsoft Teams as the primary crew communication and document platform','Create crew cost analytics and compliance dashboard for Marine HR Managers']},
+
+{id:26,dept:'marine',dL:'Marine & Vessel Operations',icon:'⚓',
+ title:'FPSO Mooring System Health Monitoring AI',
+ desc:'Continuous AI analysis of mooring line tensions, fatigue cycles, and environmental loading — predicting mooring system degradation and optimising inspection timing to prevent catastrophic failures.',
+ sav:'USD 5–20M/yr',sd:'Prevent mooring failure incidents worth USD 10–100M+; avoid environmental liability',
+ ms:['Azure IoT Hub','Azure Machine Learning','Azure Digital Twins','Power BI'],
+ ch:'FPSO mooring failures are potentially catastrophic — causing oil spills, production loss, and possibly vessel loss. Mooring systems experience complex multi-axis fatigue loading. Several high-profile industry incidents have occurred. Inspection is expensive and infrequent.',
+ sol:'Azure IoT Hub ingests mooring tension, vessel motion (6-DOF), and environmental loading data in real time. Azure ML calculates mooring fatigue accumulation and predicts residual life per line. Azure Digital Twins visualises system state. Threshold-based alerts trigger inspection prioritisation.',
+ imp:'A single mooring failure can cost USD 10–100M+ in direct costs, environmental liability, and lost production while the vessel is offhire. AI mooring monitoring pays for itself many times over in risk reduction alone.',
+ steps:['Install tension monitoring and 6-DOF motion sensors on all FPSO mooring systems','Configure Azure IoT Hub with real-time mooring data pipeline','Build fatigue accumulation and failure prediction models per mooring class','Create 3D mooring system visualisation in Azure Digital Twins','Configure risk-based inspection alerts for mooring integrity managers']},
+
+/* ══ HR & PEOPLE (2) ══ */
+{id:27,dept:'hr',dL:'HR & People',icon:'🌐',
+ title:'AI Talent Acquisition for Offshore Technical Roles',
+ desc:'AI screens offshore technical CVs, scores candidates against competency frameworks, manages interview scheduling, and reduces time-to-hire by 50% — addressing the global shortage of qualified FPSO and subsea professionals.',
+ sav:'USD 0.5–2M/yr',sd:'50% faster hiring; 40% reduction in specialist agency fees; higher quality placement',
+ ms:['Microsoft Copilot for HR','Azure AI','Microsoft Teams','Power Automate'],
+ ch:'Qualified FPSO operations, marine engineering, and subsea professionals are globally scarce. High recruitment agency fees for specialist offshore roles are a significant cost. Manual CV screening for complex technical competency requirements is slow and inconsistent.',
+ sol:'Azure AI screens CVs against offshore role competency frameworks, OPITO/BOSIET certifications, and required experience. Automated technical screening questions per role. Interview scheduling via Teams. Analytics identify highest-performing recruitment sources to reduce agency dependency.',
+ imp:'LinkedIn: AI recruiting tools reduce time-to-hire 40–50% and placement quality improves 25%. Reducing agency dependency on specialist roles saving 50% of fees yields USD 0.5–2M annually for a 600–800 person offshore workforce.',
+ steps:['Deploy Microsoft Copilot for HR with Azure AI CV screening','Build offshore competency frameworks for all FPSO, marine, and subsea roles','Configure automated OPITO/BOSIET certification verification workflow','Integrate Teams scheduling for structured competency-based interviews','Create recruitment source analytics dashboard for Head of HR and Finance']},
+
+{id:28,dept:'hr',dL:'HR & People',icon:'🎓',
+ title:'Competency Management & Personalised Learning AI',
+ desc:'Microsoft Viva Learning with AI tracks all regulatory certifications, personalises training plans per employee, and prevents compliance gaps — protecting both individual careers and offshore operational licences.',
+ sav:'USD 0.5–1.5M/yr',sd:'Eliminate certification compliance incidents; 30% training cost reduction; better retention',
+ ms:['Microsoft Viva Learning','Microsoft Copilot','Microsoft Teams','Power BI'],
+ ch:'Offshore personnel must maintain complex certification matrices — OPITO, BOSIET, HUET, medical fitness, plus client-specific requirements — across multiple jurisdictions. Tracking and planning training for 600–800+ global employees is administratively intensive.',
+ sol:'Microsoft Viva Learning tracks all certifications and competency requirements per role and jurisdiction. AI generates 12-month training plans per employee preventing expiry surprises. Personalised e-learning recommendations accelerate skills development. Expiry alerts cascade automatically at 90/60/30 days.',
+ imp:'Offshore certification lapses prevent individuals from working — costing USD 5–10K/day per specialist in replacement logistics. AI training management eliminates compliance gaps. Better career development visibility reduces turnover of expensive-to-replace offshore professionals.',
+ steps:['Build certification and competency tracking matrix for all offshore roles in Viva Learning','Create jurisdiction-specific certification requirements database','Configure automated expiry alert cascade at 90/60/30 day intervals','Integrate e-learning library with AI-personalised learning path recommendations','Create training compliance dashboard for all Offshore Installation Managers']},
+
+/* ══ IT & OT SECURITY (2) ══ */
+{id:29,dept:'it',dL:'IT & OT Security',icon:'🛡️',
+ title:'AI Cybersecurity for OT/IT Convergence (FPSO)',
+ desc:'Microsoft Sentinel with AI provides unified threat detection across converged IT and Operational Technology (OT/ICS/SCADA) networks on all FPSO vessels — protecting critical production control systems from cyberattacks.',
+ sav:'USD 10–35M/yr',sd:'Prevent a cyber-physical FPSO incident: USD 5M+/day production loss + catastrophic safety risk',
+ ms:['Microsoft Sentinel','Microsoft Defender for IoT','Azure AI','Microsoft Copilot for Security'],
+ ch:'FPSOs converge IT and OT networks — creating high-value targets for nation-state and criminal cyberattacks. A successful attack on FPSO control systems could halt production, cause safety-critical incidents, or result in environmental damage. Offshore cyber threat activity is intensifying globally.',
+ sol:'Microsoft Defender for IoT discovers and monitors all OT/ICS assets with passive network sensing. Sentinel unifies IT and OT security event monitoring with AI-powered threat correlation. Copilot for Security accelerates incident investigation from hours to minutes.',
+ imp:'A cyber incident shutting down one FPSO = USD 5M+/day production loss + potential safety catastrophe. Colonial Pipeline-style OT attacks are now routine. OT cybersecurity AI is increasingly mandatory under UK NCSC, Nigerian NNPCL, and Indian OISD regulations.',
+ steps:['Deploy Microsoft Defender for IoT on all FPSO OT/SCADA networks using passive sensing','Onboard all IT endpoints, email, cloud, and OT events into Microsoft Sentinel','Build custom detection rules for FPSO-specific OT threat scenarios (e.g. DCS manipulation)','Configure automated incident response playbooks with OT-aware containment logic','Enable Copilot for Security for onshore SOC and offshore IT support teams']},
+
+{id:30,dept:'it',dL:'IT & OT Security',icon:'💻',
+ title:'AI Technical Knowledge Hub & Document Intelligence',
+ desc:'Azure OpenAI transforms Bumi Armada\'s vast technical document library — procedures, P&IDs, lessons learnt, inspection reports — into an intelligent knowledge base that every employee can query in natural language.',
+ sav:'USD 2–6M/yr',sd:'Save 2 hrs/day per engineer; protect critical knowledge from retirements; faster onboarding',
+ ms:['Azure OpenAI Service','Azure AI Search','SharePoint','Microsoft Copilot Studio'],
+ ch:'Decades of engineering knowledge is locked in document management systems and in the experience of long-tenure engineers approaching retirement. Newer personnel spend hours searching for procedures, historical decisions, and lessons learnt from previous projects.',
+ sol:'Azure AI Search indexes all technical documents with semantic understanding. Azure OpenAI enables natural-language Q&A across the full document corpus. Copilot Studio deploys a "Bumi Armada Knowledge Copilot" in Teams — engineers ask complex technical questions and receive cited answers instantly.',
+ imp:'Engineers spend 20–30% of their time searching for information. AI knowledge retrieval cuts this to 5–10%. For 500+ technical and operations staff, saving 2 hours/day = USD 2–6M in productivity annually. Institutional knowledge protection from upcoming retirements is strategically priceless.',
+ steps:['Index all technical documents, P&IDs, and inspection reports in Azure AI Search','Fine-tune Azure OpenAI model on Bumi Armada FPSO technical vocabulary','Deploy Copilot Studio Knowledge Copilot in Microsoft Teams for all technical staff','Configure document access controls aligned to classification and JV confidentiality requirements','Create knowledge gap analytics from query logs to identify documentation priorities']}
+];
+
+/* ─── COMPANIES ─────────────────────────────────────────────────────────────── */
+const COS = [
+  {name:'Shell',loc:'Netherlands / UK · Global Supermajor · ~USD 316B revenue',ico:'🐚',bg:'linear-gradient(135deg,#b8860b,#daa520)',
+   desc:'Shell deployed Microsoft Azure AI across their FPSO and offshore fleet for predictive maintenance, production optimisation, and emissions tracking. Azure IoT and ML reduced FPSO downtime by 20%, adding 500,000+ barrels annually to production. Their digital operations centre monitors all offshore assets globally in real time from a single onshore facility.',
+   tags:['20% FPSO downtime reduction','500K+ barrels/yr uplift via AI','Azure IoT fleet-wide monitoring','40% faster incident response','Real-time emissions tracking','AI control room assistant deployed']},
+  {name:'SBM Offshore',loc:'Netherlands · World\'s Largest FPSO Operator · USD 4.5B revenue',ico:'⚓',bg:'linear-gradient(135deg,#003087,#0055c8)',
+   desc:'SBM Offshore — the world\'s largest FPSO operator — announced a major digital alliance with SLB (2025) to create an AI-driven digital ecosystem spanning subsurface to topside. Their Smart FPSO concept integrates digital twins, AI production optimisation, and predictive maintenance across their Brazilian and global fleet using Cognite Data Fusion and SLB\'s Lumi AI platform.',
+   tags:['SLB Digital Alliance (2025)','Smart FPSO digital twin platform','AI production optimisation live','Double-digit uptime improvement target','Full lifecycle AI asset management','Brazilian fleet rollout complete']},
+  {name:'TotalEnergies',loc:'France · Global IOC · USD 218B revenue',ico:'🔆',bg:'linear-gradient(135deg,#c0001a,#e0002a)',
+   desc:'TotalEnergies deployed AI for production optimisation on their FPSO fleet in Angola, Nigeria, and the North Sea — achieving a 2% production uplift through AI-driven setpoint optimisation. Their Azure-based digital twin programme creates virtual replicas of all major offshore assets enabling remote operations support from Paris and Aberdeen.',
+   tags:['2% production uplift via AI','Azure digital twin programme','Flaring optimisation −30%','Predictive maintenance fleet-wide','Net-zero AI tracking platform','AI-assisted well performance']},
+  {name:'MODEC',loc:'Japan · FPSO Specialist · USD 2.8B revenue',ico:'🏗️',bg:'linear-gradient(135deg,#00467f,#0066b2)',
+   desc:'MODEC — a direct peer of Bumi Armada — implemented IoT-based condition monitoring and AI predictive maintenance across their global FPSO fleet. Their SSENS digital monitoring system provides real-time vessel health data to onshore operations centres, enabling remote diagnostics and planned interventions that have meaningfully reduced both maintenance costs and unplanned shutdowns.',
+   tags:['SSENS real-time FPSO monitoring','IoT condition monitoring fleet-wide','Predictive maintenance AI active','Remote operations centre live','Subsea AI monitoring pilot','25% maintenance cost reduction']},
+  {name:'BW Offshore',loc:'Norway · FPSO Operator · USD 1.2B revenue',ico:'🌊',bg:'linear-gradient(135deg,#005566,#008099)',
+   desc:'BW Offshore — a close peer to Bumi Armada in scale and fleet composition — deployed AI for vessel performance monitoring, fuel optimisation, and predictive maintenance. Their digital transformation programme achieved 15% fuel cost reduction and measurable improvement in FPSO uptime, while also delivering significantly improved ESG reporting capability for their clients and investors.',
+   tags:['15% fuel cost reduction via AI','FPSO uptime improvement realised','AI vessel performance monitoring','Predictive maintenance active','Remote monitoring operations centre','ESG AI reporting implemented']},
+  {name:'Petrobras',loc:'Brazil · National IOC · USD 124B revenue',ico:'🛢️',bg:'linear-gradient(135deg,#006b32,#009944)',
+   desc:'Petrobras deployed AI across their massive deepwater FPSO fleet in the Santos Basin — using Azure ML for production optimisation, predictive maintenance, and well performance management. AI-driven production gains are estimated at USD 200M+ per year across their fleet. Their autonomous inspection and subsea AI programme is considered an industry benchmark.',
+   tags:['USD 200M+/yr AI value realised','Azure ML production optimisation','Deepwater AI well management','AI compressor failure prediction','Digital twin Santos Basin FPSOs','FPSO automation roadmap to 2030']}
+];
+
+/* ─── SAVINGS ───────────────────────────────────────────────────────────────── */
+const SAVS = [
+  {dept:'FPSO Operations',     ico:'🛢️',rng:'USD 68–138M', note:'Production optimisation, anomaly detection, digital twin, flaring & AI control room',sg:'rgba(0,31,91,.18)'},
+  {dept:'Maintenance & Integrity',ico:'🔧',rng:'USD 57–115M',note:'Predictive maintenance, corrosion AI, work order optimisation, subsea & spare parts',sg:'rgba(124,58,237,.18)'},
+  {dept:'HSE',                 ico:'⛑️',rng:'USD 9–28M',  note:'Safety incident prediction, PTW automation, ESG reporting & personnel tracking',sg:'rgba(200,16,46,.18)'},
+  {dept:'Finance',             ico:'💰',rng:'USD 6.5–17M', note:'Invoice automation, revenue forecasting, fraud detection & Board reporting',sg:'rgba(5,150,105,.18)'},
+  {dept:'Procurement',         ico:'📦',rng:'USD 10–25M',  note:'Vendor risk AI, contract intelligence, logistics optimisation & spend analytics',sg:'rgba(232,160,32,.18)'},
+  {dept:'Marine Operations',   ico:'⚓',rng:'USD 12–36M',  note:'Vessel efficiency, voyage optimisation, crew management & mooring monitoring',sg:'rgba(8,145,178,.18)'},
+  {dept:'HR & People',         ico:'👥',rng:'USD 1–3.5M',  note:'AI talent acquisition & competency/learning management',sg:'rgba(234,88,12,.18)'},
+  {dept:'IT & OT Security',    ico:'🔐',rng:'USD 12–41M',  note:'OT/IT cyber (prevent USD 5M+/day shutdowns) & knowledge management AI',sg:'rgba(219,39,119,.18)'}
+];
+
+/* ─── DEPT CONFIG ───────────────────────────────────────────────────────────── */
+const DC = {
+  fpso:   {css:'dc-fpso',   ib:'rgba(0,47,135,.12)',  ic:'#3b82f6'},
+  maint:  {css:'dc-maint',  ib:'rgba(124,58,237,.12)',ic:'#8b5cf6'},
+  hse:    {css:'dc-hse',    ib:'rgba(200,16,46,.12)', ic:'#ef4444'},
+  finance:{css:'dc-finance',ib:'rgba(5,150,105,.12)', ic:'#10b981'},
+  proc:   {css:'dc-proc',   ib:'rgba(232,160,32,.12)',ic:'#f59e0b'},
+  marine: {css:'dc-marine', ib:'rgba(8,145,178,.12)', ic:'#06b6d4'},
+  hr:     {css:'dc-hr',     ib:'rgba(234,88,12,.12)', ic:'#f97316'},
+  it:     {css:'dc-it',     ib:'rgba(219,39,119,.12)',ic:'#ec4899'}
+};
+
+/* ─── MS LOGO SVG ───────────────────────────────────────────────────────────── */
+const msLogo = `<svg width="13" height="13" viewBox="0 0 23 23" style="flex-shrink:0"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="12" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="12" width="10" height="10" fill="#00A4EF"/><rect x="12" y="12" width="10" height="10" fill="#FFB900"/></svg>`;
+
+/* ─── RENDER USE CASES ──────────────────────────────────────────────────────── */
+function renderCards(dept='all'){
+  const list = dept==='all' ? UC : UC.filter(u=>u.dept===dept);
+  document.getElementById('cardGrid').innerHTML = list.map(u=>{
+    const c = DC[u.dept];
+    return `
+<div class="ucc ${c.css}" onclick="openModal(${u.id})">
+  <div class="cc-top">
+    <div class="ci" style="background:${c.ib}">${u.icon}</div>
+    <div class="cc-meta">
+      <div class="cc-num">USE CASE ${String(u.id).padStart(2,'0')}</div>
+      <div class="cc-t">${u.title}</div>
+    </div>
+  </div>
+  <div class="cc-desc">${u.desc}</div>
+  <div class="cc-row">
+    <span class="cc-dept">${u.dL}</span>
+    <span class="cc-sav">💹 ${u.sav}</span>
+  </div>
+  <div class="cc-foot">
+    <div class="ms-row">${msLogo} ${u.ms[0]}</div>
+    <span class="cta-lnk">Explore &rarr;</span>
+  </div>
+</div>`;
+  }).join('');
+}
+
+/* ─── RENDER COMPANIES ──────────────────────────────────────────────────────── */
+function renderCos(){
+  document.getElementById('coGrid').innerHTML = COS.map(c=>`
+<div class="co">
+  <div class="co-hdr">
+    <div class="co-ico" style="background:${c.bg}">${c.ico}</div>
+    <div>
+      <div class="co-name">${c.name}</div>
+      <div class="co-loc">📍 ${c.loc}</div>
+    </div>
+  </div>
+  <div class="co-body">${c.desc}</div>
+  <div class="co-tags">${c.tags.map(t=>`<span class="co-tag">✓ ${t}</span>`).join('')}</div>
+</div>`).join('');
+}
+
+/* ─── RENDER SAVINGS ────────────────────────────────────────────────────────── */
+function renderSavings(){
+  document.getElementById('savGrid').innerHTML = SAVS.map(s=>`
+<div class="sav-c" style="--sg:${s.sg}">
+  <div class="sav-ico">${s.ico}</div>
+  <div class="sav-rng">${s.rng}</div>
+  <div class="sav-dept">${s.dept}</div>
+  <div class="sav-note">${s.note}</div>
+</div>`).join('');
+}
+
+/* ─── MODAL ─────────────────────────────────────────────────────────────────── */
+function openModal(id){
+  const u = UC.find(x=>x.id===id);
+  document.getElementById('moBox').innerHTML = `
+<button class="mo-x" onclick="closeModal()">✕</button>
+<div class="mo-badge">${u.dL} &nbsp;·&nbsp; Use Case ${String(u.id).padStart(2,'0')}</div>
+<div class="mo-title">${u.icon}&nbsp; ${u.title}</div>
+<div class="mo-lead">${u.desc}</div>
+<div class="mo-sav">
+  <div style="font-size:2rem">💹</div>
+  <div>
+    <div class="mo-sav-val">${u.sav}</div>
+    <div class="mo-sav-lbl">${u.sd}</div>
+  </div>
+</div>
+<div class="ms4"><div class="ms4-h">🎯 The Challenge</div><div class="ms4-p">${u.ch}</div></div>
+<div class="ms4"><div class="ms4-h">⚡ The AI Solution</div><div class="ms4-p">${u.sol}</div></div>
+<div class="ms4"><div class="ms4-h">📊 Industry Benchmarks &amp; Business Impact</div><div class="ms4-p">${u.imp}</div></div>
+<div class="ms4-h">🔷 Microsoft Solution Stack</div>
+<div class="tag-row">${u.ms.map(s=>`<span class="ms-tag">${msLogo} ${s}</span>`).join('')}</div>
+<div class="ms4-h">🚀 Implementation Steps</div>
+<ul class="steps">${u.steps.map((s,i)=>`<li><span class="sn">${i+1}</span>${s}</li>`).join('')}</ul>`;
+  document.getElementById('moOv').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  document.getElementById('moOv').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeMoOv(e){if(e.target===document.getElementById('moOv'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* ─── FILTER ────────────────────────────────────────────────────────────────── */
+function filter(dept, btn){
+  document.querySelectorAll('.dtab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(dept);
+}
+
+/* ─── THEME ─────────────────────────────────────────────────────────────────── */
+function toggleTheme(){
+  const dark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeIco').textContent = dark ? '🌙' : '☀️';
+  document.getElementById('themeTxt').textContent = dark ? 'Dark Mode' : 'Light Mode';
+}
+
+/* ─── SCROLL PROGRESS ───────────────────────────────────────────────────────── */
+window.addEventListener('scroll',()=>{
+  const p = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  document.getElementById('spb').style.transform = `scaleX(${p})`;
+});
+
+/* ─── PARTICLE CANVAS ───────────────────────────────────────────────────────── */
+(function(){
+  const cv = document.getElementById('pcanvas');
+  const cx = cv.getContext('2d');
+  let pts = [];
+  const resize = () => { cv.width = cv.parentElement.offsetWidth; cv.height = cv.parentElement.offsetHeight; };
+  resize();
+  window.addEventListener('resize', resize);
+  for(let i=0;i<58;i++) pts.push({
+    x: Math.random()*1600, y: Math.random()*900,
+    dx: (Math.random()-.5)*.38, dy: (Math.random()-.5)*.38,
+    r: Math.random()*1.7+.4, o: Math.random()*.32+.06
+  });
+  const draw = () => {
+    cx.clearRect(0,0,cv.width,cv.height);
+    const dark = document.documentElement.getAttribute('data-theme')==='dark';
+    pts.forEach(p => {
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      cx.fillStyle = dark ? `rgba(232,160,32,${p.o})` : `rgba(0,47,135,${p.o*.45})`;
+      cx.fill();
+      p.x += p.dx; p.y += p.dy;
+      if(p.x<0||p.x>cv.width)  p.dx *= -1;
+      if(p.y<0||p.y>cv.height) p.dy *= -1;
+    });
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<115){
+        cx.beginPath(); cx.moveTo(pts[i].x,pts[i].y); cx.lineTo(pts[j].x,pts[j].y);
+        const a=(1-d/115)*.11;
+        cx.strokeStyle = dark ? `rgba(232,160,32,${a})` : `rgba(0,47,135,${a*.4})`;
+        cx.lineWidth=.5; cx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  };
+  draw();
+})();
+
+/* ─── INIT ──────────────────────────────────────────────────────────────────── */
+renderCards();
+renderCos();
+renderSavings();
+</script>
+</body>
+</html>
